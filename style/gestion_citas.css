@@ -1,0 +1,112 @@
+/* ==========================================
+   ESTILOS PARA GESTIÓN DE CITAS (MotorFix)
+   ========================================== */
+
+body {
+    background-color: #111827; /* Fondo oscuro */
+    color: #f3f4f6; /* Texto claro */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor-principal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-panel {
+    background-color: #1f2937;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cabecera-panel h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.info-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contenido-principal {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contenido-principal h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+/* Estilos de la Tabla */
+.tabla-contenedor {
+    background-color: #1f2937;
+    border-radius: 0.5rem;
+    border: 1px solid #374151;
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+.tabla-datos th, .tabla-datos td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #374151;
+}
+
+.tabla-datos th {
+    background-color: #111827;
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.tabla-datos tr:hover {
+    background-color: rgba(55, 65, 81, 0.5);
+}
+
+/* Botones */
+.btn-gris, .btn-rojo {
+    display: inline-block;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.btn-gris {
+    background-color: #4b5563;
+}
+.btn-gris:hover {
+    background-color: #374151;
+}
+
+.btn-rojo {
+    background-color: #dc2626;
+}
+.btn-rojo:hover {
+    background-color: #b91c1c;
+}

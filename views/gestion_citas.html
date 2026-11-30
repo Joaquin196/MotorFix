@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorFix - Gestión de Citas</title>
+    <link rel="stylesheet" href="../style/gestion_citas.css">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <header class="cabecera-panel">
+            <h1>Gestión y Validación de Citas</h1>
+            <div class="info-usuario">
+                <a href="panel_oficina.html" class="btn-gris">Volver al Panel</a>
+                <a href="login.html" class="btn-rojo">Cerrar Sesión</a>
+            </div>
+        </header>
+
+        <main class="contenido-principal">
+            <h2>Listado de Citas Pendientes y Confirmadas</h2>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th>ID Cita</th>
+                            <th>Cliente</th>
+                            <th>Vehículo</th>
+                            <th>Fecha y Hora</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-citas-body">
+                        <!-- Los datos se inyectarán dinámicamente mediante JavaScript (fetch) -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/gestion_citas.js"></script>
+    <script src="../js/auth_admin.js"></script>
+</body>
+</html>

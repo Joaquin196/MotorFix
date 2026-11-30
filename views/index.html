@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal - MotorFix</title>
+    <link rel="stylesheet" href="../style/index.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>MotorFix - Panel de Control</h1>
+            <p>Sistema de gestión integral para talleres mecánicos</p>
+        </header>
+
+        <div class="menu-grid">
+            <!-- Módulo de Clientes -->
+            <div class="menu-card">
+                <h3>Clientes</h3>
+                <p>Gestión de la base de datos de clientes y propietarios.</p>
+                <div class="card-buttons">
+                    <a href="listar_clientes.html" class="btn btn-info">Ver Listado</a>
+                </div>
+            </div>
+
+            <!-- Módulo de Citas -->
+            <div class="menu-card">
+                <h3>Citas y Agenda</h3>
+                <p>Control de citas previas y recepción de vehículos en el taller.</p>
+                <div class="card-buttons">
+                    <a href="gestion_citas.html" class="btn btn-info">Ver Citas</a>
+                </div>
+            </div>
+
+            <!-- Módulo de Facturación -->
+            <div class="menu-card">
+                <h3>Facturación</h3>
+                <p>Emisión de facturas, desglose de líneas y control de cobros.</p>
+                <div class="card-buttons">
+                    <a href="listar_facturas.html" class="btn btn-info">Ver Facturas</a>
+                    <a href="nueva_factura.html" class="btn btn-primary">+ Emitir Factura</a>
+                </div>
+            </div>
+
+            <!-- Módulo de Taller / Mecánico -->
+            <div class="menu-card card-destacada">
+                <h3>Panel de Taller (Mecánico)</h3>
+                <p>Recepción de trabajos, cambio de estados e imputación de horas y piezas.</p>
+                <div class="card-buttons">
+                    <a href="panel_mecanico.html" class="btn btn-success">Acceder al Taller</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth_admin.js"></script>
+</body>
+</html>

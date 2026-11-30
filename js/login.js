@@ -25,8 +25,13 @@ document.getElementById("form-login").addEventListener("submit", function(e) {
             alertaDiv.className = "alert-message alert-success";
             alertaDiv.textContent = "¡Login exitoso! Bienvenido, " + email;
             setTimeout(() => {
-                window.location.href = "listar_clientes.html"; // Redirección al panel
-            }, 1500);
+                // Redirigimos según el rol que devuelve el controlador
+                if (data.rol === 'admin') {
+                    window.location.href = "listar_clientes.html"; // O index.html
+                } else {
+                    window.location.href = "panel_mecanico.html"; // Panel exclusivo de taller
+                }
+            }, 1200);
         } else {
             alertaDiv.className = "alert-message alert-error";
             alertaDiv.textContent = data.mensaje || "Correo o contraseña incorrectos.";

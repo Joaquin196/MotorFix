@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Facturas - MotorFix</title>
+    <link rel="stylesheet" href="../style/listar_facturas.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="header-seccion">
+            <h2>Listado de Facturas</h2>
+            <a href="nueva_factura.html" class="btn-primario">+ Emitir Nueva Factura</a>
+        </header>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID Cita</th>
+                        <th>IVA (%)</th>
+                        <th>Total (€)</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaFacturas">
+                    <!-- Las facturas se cargarán dinámicamente con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="volver-container">
+            <a href="panel_oficina.html" class="btn-secundario">Volver al Panel</a>
+        </div>
+    </div>
+
+    <script src="../js/listar_facturas.js"></script>
+    <script src="../js/auth_admin.js"></script>
+</body>
+</html>

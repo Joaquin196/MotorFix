@@ -14,10 +14,9 @@ class cliente_controller {
     }
 
     // Método para guardar un nuevo cliente
-    public function guardar($nombre, $telefono, $email) {
+    public function guardar($dni, $nombre, $telefono, $email) {
         $clienteModel = new Cliente();
-        // Llamamos al método crearCliente() del modelo para insertar un nuevo cliente en la base de datos
-        $resultado = $clienteModel->crearCliente($nombre, $telefono, $email);
+        $resultado = $clienteModel->crearCliente($dni, $nombre, $telefono, $email); // Asegúrate de que el modelo también lo reciba en este orden
         return $resultado;
     }
 
@@ -36,8 +35,14 @@ class cliente_controller {
         $resultado = $clienteModel->eliminarCliente($id);
         return $resultado;
     }
-}
 
+    // Método para actualizar un cliente
+    public function actualizar($id, $nombre, $telefono, $email) {
+        $clienteModel = new Cliente();
+        $resultado = $clienteModel->actualizarCliente($id, $nombre, $telefono, $email);
+        return $resultado;
+    }
+}
 
 // Puente AJAX para comunicar con el html frontend
 if (isset($_GET['accion'])) {
@@ -50,17 +55,62 @@ if (isset($_GET['accion'])) {
             echo json_encode($controller->listar());
             break;
         
-        case 'eliminar': // Acción para eliminar un cliente por su ID
-            $id = $_GET['id'] ?? null;
-            if ($id) {
-                echo json_encode(['success' => $controller->borrar($id)]);
+        case 'crear': // Acción para registrar un nuevo cliente
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+
+            $dni = $data['dni'] ?? '';
+            $nombre = $data['nombre'] ?? '';
+            $telefono = $data['telefono'] ?? '';
+            $email = $data['email'] ?? ''; 
+
+            if (!empty($dni) && !empty($nombre)) {
+                // Pasamos el $dni como primer parámetro
+                $resultado = $controller->guardar($dni, $nombre, $telefono, $email);
+                
+                if ($resultado) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    echo json_encode(['success' => false, 'msg' => 'No se pudo guardar el cliente en la base de datos']);
+                }
             } else {
-                echo json_encode(['success' => false, 'error' => 'ID no proporcionado']);
+                echo json_encode(['success' => false, 'msg' => 'Faltan datos obligatorios (DNI o Nombre)']);
+            }
+            break;
+
+        case 'eliminar': 
+            $dni = $_GET['dni'] ?? $_GET['id'] ?? null;
+            
+            if ($dni) {
+                // ¡Aquí faltaba instanciar el modelo!
+                $clienteModel = new Cliente();
+                
+                $resultado = $clienteModel->eliminarCliente($dni);
+                echo json_encode(['success' => $resultado]);
+            } else {
+                echo json_encode(['success' => false, 'error' => 'DNI no proporcionado en la URL']);
+            }
+            break;
+
+        case 'actualizar': 
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+
+            $dni = $data['dni'] ?? null;
+            $nombre = $data['nombre'] ?? '';
+            $telefono = $data['telefono'] ?? '';
+            $email = $data['email'] ?? '';
+
+            if ($dni && !empty($nombre)) {
+                $resultado = $controller->actualizar($dni, $nombre, $telefono, $email);
+                echo json_encode(['success' => $resultado]);
+            } else {
+                echo json_encode(['success' => false, 'error' => 'Faltan datos obligatorios']);
             }
             break;
 
         default:
-            echo json_encode(['error' => 'Acción no válida']);
+            echo json_encode(['success' => false, 'msg' => 'Acción no válida']);
             break;
     }
     exit;

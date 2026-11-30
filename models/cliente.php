@@ -20,16 +20,18 @@ class Cliente {
         return $stmt->fetchAll();
     }
 
-    public function crearCliente($nombre, $telefono, $email) {
-        // Preparamos la consulta SQL con parámetros para que nadie pueda colar una inyección SQL por los formularios   
-        $sql = "INSERT INTO clientes (nombre, telefono, email) VALUES (:nombre, :telefono, :email)";
+    public function crearCliente($dni, $nombre, $telefono, $email) {
+        // Preparamos la consulta SQL incluyendo el DNI
+        $sql = "INSERT INTO clientes (dni, nombre, telefono, email) VALUES (:dni, :nombre, :telefono, :email)";
         $stmt = $this->conexion->prepare($sql);
+        
         // Asignamos los valores a los parámetros de forma segura
+        $stmt->bindParam(":dni", $dni, PDO::PARAM_STR);
         $stmt->bindParam(":nombre", $nombre, PDO::PARAM_STR);
         $stmt->bindParam(":telefono", $telefono, PDO::PARAM_STR);
         $stmt->bindParam(":email", $email, PDO::PARAM_STR);
 
-        // Ejecutamos la consulta y devolvemos true si se ha insertado correctamente o false si ha habido algún error
+        // Ejecutamos la consulta y devolvemos true si se inserta o false si falla
         return $stmt->execute();
     }
 
@@ -45,15 +47,28 @@ class Cliente {
         return $stmt->fetch();
     }
 
-    public function eliminarCliente($id) {
-        // Preparamos la consulta SQL para eliminar un cliente por su ID
-        $sql = "DELETE FROM clientes WHERE id = :id";
-        $stmt = $this->conexion->prepare($sql);
-        // Asignamos el valor del ID de forma segura para evitar inyecciones SQL
-        $stmt->bindParam(":id", $id, PDO::PARAM_INT);
-        $resultado = $stmt->execute();
+    public function eliminarCliente($dni) {
+        try {
+            $sql = "DELETE FROM clientes WHERE dni = :dni";
+            $stmt = $this->conexion->prepare($sql);
+            $stmt->bindParam(":dni", $dni, PDO::PARAM_STR);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            // Si el cliente tiene citas o vehículos asociados, la base de datos lo frena
+            return false;
+        }
+    }
 
-        // Devolvemos true si se ha eliminado correctamente o false si ha habido algún error
-        return $resultado;
+    // Método para actualizar los datos de un cliente existente
+    public function actualizarCliente($dni, $nombre, $telefono, $email) {
+        $sql = "UPDATE clientes SET nombre = :nombre, telefono = :telefono, email = :email WHERE dni = :dni";
+        $stmt = $this->conexion->prepare($sql);
+        
+        return $stmt->execute([
+            ':dni'      => $dni,
+            ':nombre'   => $nombre,
+            ':telefono' => $telefono,
+            ':email'    => $email
+        ]);
     }
 }

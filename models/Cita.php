@@ -7,8 +7,8 @@ class Cita {
     private ?PDO $conexion;
 
     public function __construct() {
-        // Obtenemos la instancia de la conexión 
-        $this->conexion = Conexion::conectar();
+        // Obtenemos la instancia usando el nombre correcto del método Singleton
+        $this->conexion = Conexion::obtenerInstancia();
     }
 
     // Método para listar todas las citas del taller
@@ -36,5 +36,12 @@ class Cita {
         $stmt = $this->conexion->prepare($sql);
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Método para actualizar el estado de una cita (Aprobar / Cancelar)
+    public function actualizarEstadoCita($id, $estado) {
+        $sql = "UPDATE citas SET estado = ? WHERE id = ?";
+        $stmt = $this->conexion->prepare($sql);
+        return $stmt->execute([$estado, $id]);
     }
 }

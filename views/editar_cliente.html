@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente - MotorFix</title>
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <style>
+        .form-container { background: #fff; padding: 30px; border-radius: 8px; max-width: 500px; margin: 40px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #333; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-guardar { background-color: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: 600; width: 100%; }
+        .btn-guardar:hover { background-color: #0056b3; }
+        .btn-volver { display: inline-block; margin-top: 15px; color: #666; text-decoration: none; text-align: center; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Editar Cliente</h2>
+        <form id="formEditarCliente">
+            <input type="hidden" id="dniOriginal">
+            
+            <div class="form-group">
+                <label>DNI (No modificable):</label>
+                <input type="text" id="dni" disabled style="background-color: #e9ecef;">
+            </div>
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="nombre" required>
+            </div>
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="text" id="telefono">
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="email">
+            </div>
+
+            <button type="submit" class="btn-guardar">Guardar Cambios</button>
+        </form>
+        <a href="listar_clientes.html" class="btn-volver">← Volver al listado</a>
+    </div>
+
+    <script>
+        // 1. Leer el DNI de la URL y cargar los datos actuales del cliente
+        const urlParams = new URLSearchParams(window.location.search);
+        const dniCliente = urlParams.get('dni');
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            if (!dniCliente) {
+                alert("No se ha especificado ningún cliente.");
+                window.location.href = "listar_clientes.html";
+                return;
+            }
+
+            // Opcional: Podrías hacer un fetch para obtener los datos individuales, 
+            // o pasarlos por parámetro. Como ya los tenemos, vamos a listar y filtrar por DNI:
+            try {
+                const res = await fetch(`../controllers/cliente_controller.php?accion=listar`);
+                const clientes = await res.json();
+                const cliente = clientes.find(c => c.dni === dniCliente);
+
+                if (cliente) {
+                    document.getElementById('dni').value = cliente.dni;
+                    document.getElementById('dniOriginal').value = cliente.dni;
+                    document.getElementById('nombre').value = cliente.nombre || '';
+                    document.getElementById('telefono').value = cliente.telefono || '';
+                    document.getElementById('email').value = cliente.email || '';
+                } else {
+                    alert("Cliente no encontrado.");
+                    window.location.href = "listar_clientes.html";
+                }
+            } catch (e) {
+                console.error("Error al cargar los datos del cliente:", e);
+            }
+        });
+
+        // 2. Enviar el formulario actualizado al controlador
+        document.getElementById('formEditarCliente').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const datosActualizados = {
+                dni: document.getElementById('dniOriginal').value,
+                nombre: document.getElementById('nombre').value,
+                telefono: document.getElementById('telefono').value,
+                email: document.getElementById('email').value
+            };
+
+            try {
+                const res = await fetch('../controllers/cliente_controller.php?accion=actualizar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosActualizados)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alert("¡Cliente actualizado correctamente!");
+                    window.location.href = "listar_clientes.html";
+                } else {
+                    alert("Error al actualizar el cliente: " + (data.error || 'Desconocido'));
+                }
+            } catch (err) {
+                console.error("Error en la petición:", err);
+            }
+        });
+    </script>
+
+    <script src="../js/auth_admin.js"></script>
+</body>
+</html>

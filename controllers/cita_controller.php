@@ -51,7 +51,7 @@ switch ($accion) {
             // Llamamos al método del modelo para crear la cita
             $resultado = $citaModel->crearCita($cliente_dni, $matricula_vehiculo, $fecha_hora, $estado, $observaciones);
 
-            //Si la cita se ha creado correctamente, devolvemos un mensaje de éxito, si no, un mensaje de error
+            // Si la cita se ha creado correctamente, devolvemos un mensaje de éxito, si no, un mensaje de error
             if ($resultado) {
                 echo json_encode([
                     'status' => 'success',
@@ -61,6 +61,42 @@ switch ($accion) {
                 echo json_encode([
                     'status' => 'error',
                     'message' => 'No se pudo registrar la cita en la base de datos.'
+                ]);
+            }
+        } else {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Método no permitido.'
+            ]);
+        }
+        break;
+
+    // Acción para cambiar el estado de una cita (Aprobar / Cancelar)
+    case 'actualizarEstado':
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = $_POST['id'] ?? '';
+            $nuevoEstado = $_POST['estado'] ?? '';
+
+            if (empty($id) || empty($nuevoEstado)) {
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'Faltan datos para actualizar el estado.'
+                ]);
+                exit;
+            }
+
+            // Llamamos al método del modelo que actualiza el estado
+            $resultado = $citaModel->actualizarEstadoCita($id, $nuevoEstado);
+
+            if ($resultado) {
+                echo json_encode([
+                    'status' => 'success',
+                    'message' => 'Estado de la cita actualizado.'
+                ]);
+            } else {
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'No se pudo actualizar el estado en la base de datos.'
                 ]);
             }
         } else {

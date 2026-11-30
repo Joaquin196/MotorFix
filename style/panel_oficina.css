@@ -1,0 +1,127 @@
+/* ==========================================
+   ESTILOS PARA EL PANEL DE OFICINA (MotorFix)
+   ========================================== */
+
+/* Fondo general y tipografía del panel */
+body {
+    background-color: #111827; /* Gris muy oscuro / casi negro */
+    color: #f3f4f6; /* Texto claro */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor principal de la vista */
+.contenedor-principal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabecera */
+.cabecera-panel {
+    background-color: #1f2937; /* Gris oscuro para barras */
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cabecera-panel h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.info-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-usuario span {
+    font-size: 0.875rem;
+    color: #9ca3af;
+}
+
+/* Contenido Principal */
+.contenido-principal {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contenido-principal h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Grid de módulos (Tarjetas) */
+.grid-modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-modulo {
+    background-color: #1f2937;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #374151;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-modulo h3 {
+    color: #60a5fa; /* Azul claro corporativo */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+}
+
+.tarjeta-modulo p {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+/* Estilos de botones */
+.btn-rojo, .btn-azul, .btn-verde {
+    display: inline-block;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.btn-rojo {
+    background-color: #dc2626;
+}
+.btn-rojo:hover {
+    background-color: #b91c1c;
+}
+
+.btn-azul {
+    background-color: #2563eb;
+}
+.btn-azul:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-verde {
+    background-color: #16a34a;
+}
+.btn-verde:hover {
+    background-color: #15803d;
+}
